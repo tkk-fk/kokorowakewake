@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="10このハートを えらぶことに わけて配る、道徳の授業向け教材アプリ">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>心のわけわけ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #FBF8F2;
+    --surface: #FFFFFF;
+    --border: #E5E1D5;
+    --border-strong: #C8C2B0;
+    --text: #2C2A26;
+    --text-muted: #6B6660;
+    --text-faint: #9C968C;
+    --warning: #B05C1A;
+    --empty-fill: #EAE6DA;
+    --empty-stroke: #C8C2B0;
+    --focus-ring: rgba(200, 194, 176, 0.45);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 1.5rem 1rem 3rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(3rem, env(safe-area-inset-bottom));
+    line-height: 1.7;
+    font-feature-settings: "palt";
+    overflow-x: hidden;
+  }
+
+  main { max-width: 640px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 2rem; }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .q-wrap { margin-bottom: 1.25rem; }
+
+  .q-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .q-input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+    resize: none;
+    line-height: 1.5;
+    overflow: hidden;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .q-input:focus {
+    outline: none;
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  .q-input::placeholder {
+    color: var(--text-faint);
+    opacity: 1;
+    font-weight: 400;
+  }
+
+  .hearts-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(10, auto);
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .heart-svg { width: 48px; height: 48px; display: block; }
+
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border-width: 2px;
+    border-style: solid;
+  }
+
+  .choice-input {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background 0.15s;
+  }
+
+  .choice-input:focus {
+    outline: none;
+    background: var(--bg);
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    user-select: none;
+  }
+
+  @media (hover: hover) {
+    button:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--border-strong);
+    }
+    .del-btn:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--bg);
+    }
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.96);
+    background: var(--bg);
+  }
+
+  button:focus-visible {
+    outline: none;
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  button:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .pm-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    padding: 0;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .count {
+    font-size: 22px;
+    font-weight: 500;
+    min-width: 32px;
+    text-align: center;
+    font-feature-settings: "tnum";
+    flex-shrink: 0;
+  }
+
+  .del-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 14px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .bottom {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .total {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    min-width: 120px;
+    font-feature-settings: "tnum";
+  }
+
+  .total.full { color: var(--warning); font-weight: 500; }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text-faint);
+    text-align: center;
+    margin-top: 12px;
+    min-height: 1.5em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 1rem 0.75rem 2rem; }
+    h1 { font-size: 24px; letter-spacing: 0.06em; }
+    header { margin-bottom: 1.5rem; }
+    .tagline { font-size: 12px; }
+    .q-input { font-size: 17px; padding: 12px 14px; }
+
+    .hearts-box {
+      grid-template-columns: repeat(5, auto);
+      gap: 8px;
+      padding: 1.25rem 0.75rem;
+    }
+    .heart-svg { width: 44px; height: 44px; }
+
+    .choice-row { padding: 8px 10px; gap: 6px; }
+    .pm-btn { width: 40px; height: 40px; font-size: 20px; }
+  }
+
+  @media (max-width: 360px) {
+    body { padding: 0.875rem 0.625rem 2rem; }
+    h1 { font-size: 22px; }
+    .heart-svg { width: 38px; height: 38px; }
+    .hearts-box { gap: 6px; padding: 1rem 0.5rem; }
+    .choice-row { padding: 6px 8px; gap: 4px; }
+    .pm-btn { width: 36px; height: 36px; font-size: 18px; }
+    .dot { width: 20px; height: 20px; }
+    .count { font-size: 20px; min-width: 24px; }
+    .del-btn { width: 26px; height: 26px; }
+    .choice-input { padding: 4px 6px; }
+    .total { min-width: 100%; order: 3; }
+  }
+
+  @media (min-width: 481px) and (max-width: 900px) {
+    main { max-width: 600px; }
+  }
+
+  @media (min-width: 1200px) {
+    body { padding: 2.5rem 1rem 4rem; }
+    main { max-width: 680px; }
+  }
+
+  @media print {
+    body {
+      background: white;
+      color: #000;
+      padding: 1rem;
+      min-height: 0;
+    }
+    button { display: none !important; }
+    .tagline, .hint { display: none; }
+    .hearts-box, .choice-row, .q-input {
+      border: 1px solid #888;
+      background: white;
+      page-break-inside: avoid;
+    }
+    main { max-width: 100%; }
+    h1 { font-size: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>心のわけわけ</h1>
+    <p class="tagline">10このハートを わけて、自分の気もちを 見える化しよう</p>
+  </header>
+
+  <div class="q-wrap">
+    <label for="question" class="q-label">先生の問い</label>
+    <textarea id="question" class="q-input" rows="1" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ここに 問いを 入れてください"></textarea>
+  </div>
+
+  <div class="hearts-box" id="heartsBox" aria-label="ハートのいちらん"></div>
+
+  <div class="choice-list" id="choiceList"></div>
+
+  <div class="bottom">
+    <button id="addBtn" type="button">+ えらぶことを ふやす</button>
+    <span class="total" id="totalEl"><span id="usedNum">0</span> / 10 こ つかった</span>
+    <button id="resetBtn" type="button">リセット</button>
+  </div>
+
+  <p class="hint" id="hint" aria-live="polite"></p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  const COLORS = [
+    { fill: '#D85A30', stroke: '#712B13' },
+    { fill: '#378ADD', stroke: '#0C447C' },
+    { fill: '#1D9E75', stroke: '#085041' },
+    { fill: '#EF9F27', stroke: '#633806' },
+    { fill: '#7F77DD', stroke: '#3C3489' },
+    { fill: '#D4537E', stroke: '#72243E' }
+  ];
+  const TOTAL = 10;
+  const MAX_CHOICES = 6;
+  let nextId = 4;
+  let choices = [
+    { id: 1, label: 'えらぶこと1', count: 0, color: 0 },
+    { id: 2, label: 'えらぶこと2', count: 0, color: 1 },
+    { id: 3, label: 'えらぶこと3', count: 0, color: 2 }
+  ];
+
+  const heartsBox  = document.getElementById('heartsBox');
+  const choiceList = document.getElementById('choiceList');
+  const usedNum    = document.getElementById('usedNum');
+  const totalEl    = document.getElementById('totalEl');
+  const addBtn     = document.getElementById('addBtn');
+  const resetBtn   = document.getElementById('resetBtn');
+  const hintEl     = document.getElementById('hint');
+  const qInput     = document.getElementById('question');
+
+  function used() { return choices.reduce((s, c) => s + c.count, 0); }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function heartSvg(col, filled) {
+    const f = filled ? col.fill : 'var(--empty-fill)';
+    const s = filled ? col.stroke : 'var(--empty-stroke)';
+    return '<svg class="heart-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+      + '<path d="M24,42 C8,30 3,21 3,13 C3,8 7,4 12,4 C16,4 20,7 24,12 C28,7 32,4 36,4 C41,4 45,8 45,13 C45,21 40,30 24,42 Z" '
+      + 'fill="' + f + '" stroke="' + s + '" stroke-width="1.5"/></svg>';
+  }
+
+  function nextColorIdx() {
+    const u = new Set(choices.map(c => c.color));
+    for (let i = 0; i < COLORS.length; i++) if (!u.has(i)) return i;
+    return 0;
+  }
+
+  function render() {
+    const hearts = [];
+    choices.forEach(c => {
+      for (let i = 0; i < c.count; i++) hearts.push(heartSvg(COLORS[c.color], true));
+    });
+    while (hearts.length < TOTAL) hearts.push(heartSvg(COLORS[0], false));
+    heartsBox.innerHTML = hearts.join('');
+
+    const u = used();
+    choiceList.innerHTML = choices.map(c => {
+      const col = COLORS[c.color];
+      const delBtn = choices.length > 2
+        ? '<button class="del-btn" type="button" data-act="del" data-id="' + c.id + '" aria-label="この えらぶことを けす">×</button>'
+        : '';
+      return ''
+        + '<div class="choice-row">'
+        + '<span class="dot" style="background:' + col.fill + ';border-color:' + col.stroke + ';" aria-hidden="true"></span>'
+        + '<input type="text" class="choice-input" data-id="' + c.id + '" value="' + escapeHtml(c.label) + '" '
+        + 'autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="えらぶことの なまえ">'
+        + '<button class="pm-btn" type="button" data-act="minus" data-id="' + c.id + '"' + (c.count <= 0 ? ' disabled' : '') + ' aria-label="へらす">−</button>'
+        + '<span class="count" aria-live="polite">' + c.count + '</span>'
+        + '<button class="pm-btn" type="button" data-act="plus" data-id="' + c.id + '"' + (u >= TOTAL ? ' disabled' : '') + ' aria-label="ふやす">+</button>'
+        + delBtn
+        + '</div>';
+    }).join('');
+
+    usedNum.textContent = u;
+    totalEl.classList.toggle('full', u >= TOTAL);
+    addBtn.disabled = choices.length >= MAX_CHOICES;
+
+    hintEl.textContent = choices.length >= 5
+      ? '※ 4〜5こまでに しぼると、ぎろんが ふかまりやすいです'
+      : '';
+  }
+
+  choiceList.addEventListener('input', e => {
+    if (e.target.classList.contains('choice-input')) {
+      const c = choices.find(x => x.id == e.target.dataset.id);
+      if (c) c.label = e.target.value;
+    }
+  });
+
+  choiceList.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const id = parseInt(btn.dataset.id, 10);
+    const act = btn.dataset.act;
+    const idx = choices.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    if (act === 'plus' && used() < TOTAL) choices[idx].count++;
+    else if (act === 'minus' && choices[idx].count > 0) choices[idx].count--;
+    else if (act === 'del' && choices.length > 2) choices.splice(idx, 1);
+    render();
+  });
+
+  function autoResize() {
+    qInput.style.height = 'auto';
+    qInput.style.height = qInput.scrollHeight + 'px';
+  }
+  qInput.addEventListener('input', autoResize);
+  window.addEventListener('resize', autoResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', autoResize);
+  }
+  window.addEventListener('orientationchange', () => setTimeout(autoResize, 200));
+
+  addBtn.addEventListener('click', () => {
+    if (choices.length < MAX_CHOICES) {
+      choices.push({
+        id: nextId++,
+        label: 'えらぶこと' + (choices.length + 1),
+        count: 0,
+        color: nextColorIdx()
+      });
+      render();
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    choices.forEach(c => c.count = 0);
+    render();
+  });
+
+  render();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(autoResize);
+  } else {
+    autoResize();
+  }
+})();
+</script>
+</body>
+</html>
